@@ -7,7 +7,7 @@ from enum import Enum, EnumMeta
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Union
 
-from typing_extensions import TypedDict
+from typing_extensions import Sentinel, TypedDict
 
 if TYPE_CHECKING:
     from magicgui.widgets import FunctionGui
@@ -60,27 +60,7 @@ class FileDialogMode(Enum):
     EXISTING_DIRECTORY = "d"
 
 
-class _Undefined:
-    """Sentinel class to indicate the lack of a value when ``None`` is ambiguous.
-
-    ``_Undefined`` is a singleton.
-    """
-
-    _singleton: _Undefined | None = None
-
-    def __new__(cls) -> _Undefined:
-        if _Undefined._singleton is None:
-            _Undefined._singleton = super().__new__(cls)
-        return _Undefined._singleton
-
-    def __repr__(self) -> str:
-        return "..."
-
-    def __bool__(self) -> bool:
-        return False
-
-
-Undefined = _Undefined()
+Undefined = Sentinel("Undefined")
 
 
 class _Separator:

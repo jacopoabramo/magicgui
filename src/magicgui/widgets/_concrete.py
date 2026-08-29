@@ -32,7 +32,7 @@ from weakref import ref
 from magicgui._type_resolution import resolve_single_type
 from magicgui._util import merge_super_sigs, safe_issubclass
 from magicgui.application import use_app
-from magicgui.types import ChoicesType, FileDialogMode, PathLike, Undefined, _Undefined
+from magicgui.types import ChoicesType, FileDialogMode, PathLike, Undefined
 from magicgui.widgets.bases import (
     BaseValueWidget,
     ButtonWidget,
@@ -407,7 +407,7 @@ class FileEdit(ValuedContainerWidget[Union[Path, tuple[Path, ...], None]]):
         self,
         mode: FileDialogMode = FileDialogMode.EXISTING_FILE,
         filter: str | None = None,
-        value: Path | tuple[Path, ...] | _Undefined | None = Undefined,
+        value: Path | tuple[Path, ...] | Undefined | None = Undefined,
         **kwargs: Unpack[ValuedContainerKwargs],
     ) -> None:
         # use empty string as a null value
@@ -657,7 +657,7 @@ class ListEdit(ValuedContainerWidget[list[_V]]):
 
     def __init__(
         self,
-        value: Iterable[_V] | _Undefined = Undefined,
+        value: Iterable[_V] | Undefined = Undefined,
         options: dict | None = None,
         **container_kwargs: Unpack[ValuedContainerKwargs],
     ) -> None:
@@ -667,7 +667,7 @@ class ListEdit(ValuedContainerWidget[list[_V]]):
         super().__init__(**container_kwargs)
         self.margins = (0, 0, 0, 0)
 
-        if not isinstance(value, _Undefined):
+        if value is not Undefined:
             # check type consistency
             types = {type(a) for a in value}
             if len(types) > 1:
@@ -745,7 +745,7 @@ class ListEdit(ValuedContainerWidget[list[_V]]):
             )
         self.changed.emit(self.value)
 
-    def _append_value(self, value: _V | _Undefined = Undefined) -> None:
+    def _append_value(self, value: _V | Undefined = Undefined) -> None:
         """Create a new child value widget and append it."""
         i = len(self) - 1
 
@@ -910,7 +910,7 @@ class TupleEdit(ValuedContainerWidget[tuple]):
 
     def __init__(
         self,
-        value: Iterable | _Undefined = Undefined,
+        value: Iterable | Undefined = Undefined,
         *,
         options: dict[str, Any] | None = None,
         **container_kwargs: Unpack[ValuedContainerKwargs[tuple]],
@@ -922,7 +922,7 @@ class TupleEdit(ValuedContainerWidget[tuple]):
         self._child_options = options or {}
         self.margins = (0, 0, 0, 0)
 
-        if not isinstance(value, _Undefined):
+        if value is not Undefined:
             if self._args_types is None:
                 self._args_types = tuple(type(a) for a in value)
             _value: Iterable[Any] = value

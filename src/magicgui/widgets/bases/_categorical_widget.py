@@ -4,7 +4,7 @@ from collections.abc import Callable
 from enum import Enum, EnumMeta
 from typing import TYPE_CHECKING, Any, cast
 
-from magicgui.types import ChoicesType, Undefined, _Undefined
+from magicgui.types import ChoicesType, Undefined
 
 from ._value_widget import BaseValueWidget, T, ValueWidget
 
@@ -44,11 +44,11 @@ class CategoricalWidget(ValueWidget[T]):
 
     def __init__(
         self,
-        value: T | _Undefined = Undefined,
+        value: T | Undefined = Undefined,
         choices: ChoicesType = (),
         *,
         allow_multiple: bool | None = None,
-        bind: T | Callable[[BaseValueWidget], T] | _Undefined = Undefined,
+        bind: T | Callable[[BaseValueWidget], T] | Undefined = Undefined,
         nullable: bool = False,
         **base_widget_kwargs: Unpack[WidgetKwargs],
     ) -> None:

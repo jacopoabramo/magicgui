@@ -14,7 +14,7 @@ from typing import (
 from psygnal import Signal
 
 from magicgui._util import is_union
-from magicgui.types import Undefined, _Undefined
+from magicgui.types import Undefined
 
 from ._widget import Widget
 
@@ -55,9 +55,9 @@ class BaseValueWidget(Widget, ABC, Generic[T]):
 
     def __init__(
         self,
-        value: T | _Undefined = Undefined,
+        value: T | Undefined = Undefined,
         *,
-        bind: T | Callable[[BaseValueWidget], T] | _Undefined = Undefined,
+        bind: T | Callable[[BaseValueWidget], T] | Undefined = Undefined,
         nullable: bool = False,
         **base_widget_kwargs: Unpack[WidgetKwargs],
     ) -> None:

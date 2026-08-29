@@ -34,7 +34,7 @@ from magicgui import widgets
 from magicgui._type_resolution import resolve_single_type
 from magicgui._util import is_union, safe_issubclass
 from magicgui.application import AppRef, use_app
-from magicgui.types import PathLike, ReturnCallback, Undefined, _Undefined
+from magicgui.types import PathLike, ReturnCallback, Undefined
 from magicgui.widgets import protocols
 from magicgui.widgets.protocols import WidgetProtocol, assert_protocol
 
@@ -1099,7 +1099,7 @@ def _is_none_type(type_: Any) -> bool:
 
 def _type_optional(
     default: Any = Undefined,
-    annotation: type[Any] | _Undefined = Undefined,
+    annotation: type[Any] | Undefined = Undefined,
 ) -> tuple[Any, bool]:
     type_ = annotation
     if annotation in (Undefined, None, inspect.Parameter.empty):

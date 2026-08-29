@@ -49,7 +49,7 @@ dependencies = [
     "psygnal>=0.8.0",
     "qtpy>=2.4.0",
     "superqt[iconify]>=0.7.2",
-    "typing_extensions>=4.6",
+    "typing_extensions>=4.16.0",
 ]
 
 # extras

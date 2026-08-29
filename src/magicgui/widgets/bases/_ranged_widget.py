@@ -6,7 +6,7 @@ from collections.abc import Callable, Iterable
 from math import ceil, log10
 from typing import TYPE_CHECKING, TypeVar, Union, cast
 
-from magicgui.types import Undefined, _Undefined
+from magicgui.types import Undefined
 
 from ._value_widget import BaseValueWidget, ValueWidget
 
@@ -53,12 +53,12 @@ class RangedWidget(ValueWidget[T]):
 
     def __init__(
         self,
-        value: T | _Undefined = Undefined,
+        value: T | Undefined = Undefined,
         *,
-        min: float | _Undefined = Undefined,
-        max: float | _Undefined = Undefined,
-        step: float | _Undefined | None = Undefined,
-        bind: T | Callable[[BaseValueWidget], T] | _Undefined = Undefined,
+        min: float | Undefined = Undefined,
+        max: float | Undefined = Undefined,
+        step: float | Undefined | None = Undefined,
+        bind: T | Callable[[BaseValueWidget], T] | Undefined = Undefined,
         nullable: bool = False,
         **base_widget_kwargs: Unpack[WidgetKwargs],
     ) -> None:
@@ -76,21 +76,21 @@ class RangedWidget(ValueWidget[T]):
             self.step = cast("float", step)
 
         self.min, self.max = self._init_range(value, min, max)
-        if value is not None and not isinstance(value, _Undefined):
+        if value is not None and value is not Undefined:
             self.value = value
 
     def _init_range(
         self,
-        value: T | _Undefined,
-        min: float | _Undefined,
-        max: float | _Undefined,
+        value: T | Undefined,
+        min: float | Undefined,
+        max: float | Undefined,
     ) -> tuple[float, float]:
         """Return min and max based on given value and arguments.
 
         If min or max are unset, constrain so the given value is within the range.
         """
         tmp_val: tuple[float | int, ...]
-        if value is None or isinstance(value, _Undefined):
+        if value is None or value is Undefined:
             tmp_val = (1,)
         elif isinstance(value, (tuple, list)):
             tmp_val = tuple(1 if v is None else float(v) for v in value)
@@ -224,14 +224,14 @@ class TransformedRangedWidget(RangedWidget[float], ABC):
 
     def __init__(
         self,
-        value: float | _Undefined = Undefined,
+        value: float | Undefined = Undefined,
         *,
         min: float = 0,
         max: float = 100,
         min_pos: int = 0,
         max_pos: int = 100,
         step: int = 1,
-        bind: float | Callable[[BaseValueWidget], float] | _Undefined = Undefined,
+        bind: float | Callable[[BaseValueWidget], float] | Undefined = Undefined,
         nullable: bool = False,
         **base_widget_kwargs: Unpack[WidgetKwargs],
     ) -> None:

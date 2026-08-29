@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 
 from psygnal import Signal, SignalInstance
 
-from magicgui.types import Undefined, _Undefined
+from magicgui.types import Undefined
 
 from ._value_widget import BaseValueWidget, ValueWidget
 
@@ -50,12 +50,12 @@ class ButtonWidget(ValueWidget[bool]):
 
     def __init__(
         self,
-        value: bool | _Undefined = Undefined,
+        value: bool | Undefined = Undefined,
         *,
         text: str | None = None,
         icon: str | None = None,
         icon_color: str | None = None,
-        bind: bool | Callable[[BaseValueWidget], bool] | _Undefined = Undefined,
+        bind: bool | Callable[[BaseValueWidget], bool] | Undefined = Undefined,
         nullable: bool = False,
         **base_widget_kwargs: Unpack[WidgetKwargs],
     ) -> None:

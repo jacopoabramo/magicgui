@@ -22,7 +22,7 @@ from typing import (
 )
 
 from magicgui._util import is_union
-from magicgui.types import JsonStringFormats, Undefined, _Undefined
+from magicgui.types import JsonStringFormats, Undefined
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Mapping
@@ -396,7 +396,7 @@ class UiField(Generic[T]):
             kwargs.pop("name", None)
         return dc.replace(self, **kwargs)
 
-    def create_widget(self, value: T | _Undefined = Undefined) -> BaseValueWidget[T]:
+    def create_widget(self, value: T | Undefined = Undefined) -> BaseValueWidget[T]:
         """Create a new Widget for this field."""
         from magicgui.type_map import get_widget_class
 

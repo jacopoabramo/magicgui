@@ -18,7 +18,7 @@ from psygnal import Signal
 from magicgui._util import debounce
 from magicgui.application import use_app
 from magicgui.signature import MagicParameter, MagicSignature, magic_signature
-from magicgui.types import Undefined, _Undefined
+from magicgui.types import Undefined
 from magicgui.widgets.bases._mixins import _OrientationMixin
 
 from ._button_widget import ButtonWidget
@@ -243,9 +243,9 @@ class ValuedContainerWidget(
 
     def __init__(
         self,
-        value: T | _Undefined = Undefined,
+        value: T | Undefined = Undefined,
         *,
-        bind: T | Callable[[BaseValueWidget], T] | _Undefined = Undefined,
+        bind: T | Callable[[BaseValueWidget], T] | Undefined = Undefined,
         nullable: bool = False,
         widgets: Sequence[Widget] = (),
         layout: str = "vertical",

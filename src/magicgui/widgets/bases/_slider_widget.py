@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-from magicgui.types import Undefined, _Undefined
+from magicgui.types import Undefined
 
 from ._mixins import _OrientationMixin
 from ._ranged_widget import MultiValueRangedWidget, RangedWidget, T
@@ -56,15 +56,15 @@ class SliderWidget(RangedWidget[T], _OrientationMixin):
 
     def __init__(
         self,
-        value: T | _Undefined = Undefined,
+        value: T | Undefined = Undefined,
         *,
-        min: float | _Undefined = Undefined,
-        max: float | _Undefined = Undefined,
-        step: float | _Undefined | None = Undefined,
+        min: float | Undefined = Undefined,
+        max: float | Undefined = Undefined,
+        step: float | Undefined | None = Undefined,
         orientation: str = "horizontal",
         readout: bool = True,
         tracking: bool = True,
-        bind: T | Callable[[protocols.ValueWidgetProtocol], T] | _Undefined = Undefined,
+        bind: T | Callable[[protocols.ValueWidgetProtocol], T] | Undefined = Undefined,
         nullable: bool = False,
         **base_widget_kwargs: Unpack[WidgetKwargs],
     ) -> None:
